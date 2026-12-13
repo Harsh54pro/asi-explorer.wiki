@@ -1,0 +1,1 @@
+Data: Annual Survey of Industries 2015-16 to 2023-24, NSO, MoSPI, Government of India. Not an official MoSPI product. · [Explorer](https://harsh54pro.github.io/asi-explorer/) · [Repository](https://github.com/Harsh54pro/asi-explorer)
