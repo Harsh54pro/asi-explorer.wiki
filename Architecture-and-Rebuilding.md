@@ -46,6 +46,15 @@ python sql_database/serve_local.py         # http://localhost:8000
 
 Then commit and push. GitHub Pages redeploys in a few minutes.
 
+## Rebuilding the state map
+
+`docs/data/india_states.json` (about 60 KB) is built once from DataMeet's state shapefile, with no extra Python packages:
+
+1. Download `Admin2.shp` and `Admin2.dbf` from <https://github.com/datameet/maps/tree/master/States> (CC BY 4.0) into a folder.
+2. Run `python make_india_map.py <that folder>`.
+
+The script projects the boundaries (Lambert conformal conic, standard parallels 12.47° N and 35.17° N), simplifies them, and maps each DataMeet state name to its ASI state code(s). The charts code is in `docs/charts.js` (`indiaMap`); `drawMap` in `docs/app.js` handles the ASI code changes for Ladakh and for Dadra & Nagar Haveli and Daman & Diu.
+
 ## Publishing on GitHub Pages
 
 Repository **Settings → Pages → Deploy from a branch**, branch `main`, folder `/docs`. `docs/.nojekyll` stops Jekyll from processing the site.
