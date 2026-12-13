@@ -77,7 +77,7 @@ Columns are grouped by survey block. Hover over ⓘ for the definition. Quick pi
 | **You are fetching** | Your selection in plain English, plus the download size of the first run |
 | **Preview** | Runs the query |
 | **KPI tiles** | Rows in your CSV, factory-year records matched, estimated factories, years and states covered |
-| **Charts** | Your selection by survey year, top 10 states and top 10 industries. Change *Measure* to chart a weighted total of any numeric column instead of a count. Hover a bar for its exact value. |
+| **Charts** | Five charts of your selection. Choose the *Measure*: a count, estimated factories, or the weighted total of any numeric column. **Trend by survey year**: switch between *Level*, *Growth %* (year-on-year change) and *Index* (first selected year = 100). **Top 10 states** and **Industry mix** (top 5 NIC divisions + Other, as shares of the whole) and **By factory size** (persons-engaged classes) use the *latest selected year*, because adding stocks such as employment or capital across years has no meaning. **Rural vs urban** shows each year's split as 100% columns. In blocks with subtotal rows, the charts leave the subtotals out when no category is chosen, so nothing is counted twice. Hover any mark for exact values; open *Data* under a chart for its numbers. Axis labels use Indian units: k = thousand, L = lakh, Cr = crore, L Cr = lakh crore. Money is in current rupees, not adjusted for inflation. |
 | **SQL for this query** | The exact query. *Open in SQL console* lets you edit it. |
 | **Preview table** | First 100 rows. Hover a column header for its definition. |
 
