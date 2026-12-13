@@ -32,6 +32,9 @@ This page is for anyone who wants to rebuild the data, run the site locally, or 
 | `export_web_data.py` | Exports the database to Parquet in `docs/data/`, plus `meta.json` (code lists, row counts, file sizes) |
 | `serve_local.py` | Local web server with HTTP Range support |
 | `docs/index.html`, `docs/app.js`, `docs/style.css` | The explorer |
+| `docs/charts.js` | SVG charts: trend, ranked bars, shares, columns, map, multi-line, percentile bands |
+| `docs/stata.js` | Writes Stata `.dta` files (format 118) in the browser |
+| `make_deflators.py` | Builds `docs/data/deflators.json` (WPI series) from the OEA file `fin_year_index.xls` |
 | `ROADMAP.md` | Planned features |
 
 ## Rebuild everything
@@ -55,6 +58,15 @@ Then commit and push. GitHub Pages redeploys in a few minutes.
 
 The script projects the boundaries (Lambert conformal conic, standard parallels 12.47° N and 35.17° N), simplifies them, and maps each DataMeet state name to its ASI state code(s). The charts code is in `docs/charts.js` (`indiaMap`); `drawMap` in `docs/app.js` handles the ASI code changes for Ladakh and for Dadra & Nagar Haveli and Daman & Diu.
 
+## Updating the price indices
+
+`docs/data/deflators.json` holds the WPI (base 2011-12) by financial year: all commodities, manufactured products and one series per NIC division. To add a year:
+
+1. Download `fin_year_index.xls` from <https://eaindustry.nic.in/download_data_1112.asp> ("Annual Average of Monthly Index, Financial Year").
+2. Run `python make_deflators.py <path to fin_year_index.xls>` (needs `xlrd`), after extending `YEARS` in the script.
+
+The explorer builds a small `deflator` table in DuckDB (factor = index of the year ÷ index of the base year, per division) and joins it on `year_id` and `division_code`.
+
 ## Publishing on GitHub Pages
 
 Repository **Settings → Pages → Deploy from a branch**, branch `main`, folder `/docs`. `docs/.nojekyll` stops Jekyll from processing the site.
@@ -70,7 +82,8 @@ Repository **Settings → Pages → Deploy from a branch**, branch `main`, folde
 | Column dictionary | `FACTORY_GROUPS`, `LINE_GROUPS`, `DATASETS`: every column's label, description and type |
 | Engine | `initEngine()` starts DuckDB and loads the code lists. `ensureFiles()` downloads fact files and creates the views. |
 | Query builder | `baseParts()` builds FROM and WHERE, `buildSQL()` the full query, `summaryHTML()` the plain-English summary |
-| Results | `runPreview()`, `drawCharts()`, the SVG bar charts (`hbar`, `vbar`) |
-| Downloads | `exportCSV()`, `downloadCodebook()`, share links (`encodeState` / `restoreState`) |
+| Ratios and prices | `RATIOS`, `ratioEstimate()` / `ratioPerFactory()`, `prepareDeflator()`, `colExpr()` |
+| Results | `runPreview()`, `drawCharts()` / `renderCharts()`, `drawMap()` (incl. location quotients), `drawAnalysis()` (percentiles, size shares, HHI and top-4 shares) |
+| Downloads | `exportCSV()`, `downloadDTA()`, `downloadCodebook()`, share links (`encodeState` / `restoreState`) |
 | SQL console | `EXAMPLES`, `runSql()`, `filesForSql()` |
 | Motion | progress bar, count-up numbers. Everything respects `prefers-reduced-motion`. |

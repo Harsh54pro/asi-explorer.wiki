@@ -42,7 +42,11 @@ Every weighted estimate carries sampling error. It is larger when:
 * the group contains few sampled factories (check `sample_rows`), or
 * the group is dominated by sample-sector units with large multipliers.
 
-**Rule of thumb:** be cautious with any cell built from fewer than about 10–20 sampled factories, for example a small state × 5-digit industry. Standard errors are not yet provided; they are on the [roadmap](https://github.com/Harsh54pro/asi-explorer/blob/main/ROADMAP.md).
+**Rule of thumb:** be cautious with any cell built from fewer than about 10–20 sampled factories, for example a small state × 5-digit industry. The explorer flags groups with fewer than 10 sampled factories: the `low_sample` column in aggregated downloads, shaded rows in the preview, and faded ⚠ marks in the charts. Standard errors are not yet provided; they are on the [roadmap](https://github.com/Harsh54pro/asi-explorer/blob/main/ROADMAP.md).
+
+## Weighted percentiles
+
+The *Spread across factories* chart orders factories by their value and accumulates their multipliers. The weighted median is the first value at which the cumulative weight reaches half of the total weight; the other percentiles work the same way. They describe the population of factories, not the sample.
 
 ## Comparing with published figures
 

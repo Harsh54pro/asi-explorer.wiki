@@ -57,4 +57,28 @@ GROUP BY division_code
 ORDER BY gva_per_person DESC;
 ```
 
-Built-in ratio measures are on the [roadmap](https://github.com/Harsh54pro/asi-explorer/blob/main/ROADMAP.md).
+## Built-in ratios
+
+The query builder offers these ratios for factory-level data. Each is estimated as Σ multiplier × numerator ÷ Σ multiplier × denominator, over the factories that report both parts.
+
+| Ratio | Numerator | Denominator |
+|---|---|---|
+| GVA per worker | gva | workers |
+| GVA per person engaged | gva | persons_engaged |
+| Output per worker | total_output | workers |
+| Fixed capital per worker | fixed_capital | workers |
+| Fixed capital to output ratio | fixed_capital | total_output |
+| GVA to output (%) | gva | total_output |
+| Wage share of GVA (%) | wages_salaries | gva |
+| Compensation share of GVA (%) | wages_salaries + bonus + pf_contribution + welfare_expense | gva |
+| Profit share of GVA (%) | profit (below) | gva |
+| Profit to invested capital (%) | profit | invested_capital |
+| Average wage per person engaged | wages_salaries | persons_engaged |
+| Imported share of inputs (%) | imported_inputs | domestic_inputs + imported_inputs |
+| Female share of direct workers (%) | female_workers | workers − contract_workers |
+| Contract workers share (%) | contract_workers | workers |
+| Persons engaged per factory | persons_engaged | number of factories |
+
+**Profit** = GVA − depreciation − compensation (wages, bonus, PF, welfare) − interest paid − rent paid (buildings, land, plant and machinery). This follows the ASI definition in spirit but is approximate.
+
+Missing bonus, PF, welfare, imported inputs, female and contract workers are treated as 0, because the schedule leaves them blank when there are none. With constant prices chosen, money values are deflated before the ratio is taken, so ratios of two money values barely change while per-worker values become real.
